@@ -28,20 +28,32 @@
       to { top: 110vh; }
     }
     
-    @keyframes sway {
-      0% { transform: translateX(0px); }
-      50% { transform: translateX(-20px); }
-      100% { transform: translateX(20px); }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .snowflake {
+    .confetti {
       position: absolute;
       top: 0;
-      background-color: white;
       pointer-events: none;
-      animation-name: fall, sway;
-      animation-timing-function: linear, ease-in-out;
+      animation-name: fall, spin;
+      animation-timing-function: linear, linear;
       animation-iteration-count: infinite, infinite;
+    }
+    
+    @keyframes firework-explode {
+        from { transform: scale(0); opacity: 1; }
+        to { transform: scale(2); opacity: 0; }
+    }
+
+    @keyframes blink-cursor {
+        50% { background-color: transparent; }
+    }
+    
+    @keyframes drop-banner {
+        from { top: -100px; }
+        to { top: 20px; }
     }
   </style>
 <script type="importmap">

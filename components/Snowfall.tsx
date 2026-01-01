@@ -1,40 +1,39 @@
 
 import React, { useMemo } from 'react';
 
-const NUM_SNOWFLAKES = 100;
+const NUM_CONFETTI = 150;
+const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7'];
 
-interface SnowflakeProps {
-  id: number;
-}
-
-const Snowflake: React.FC<SnowflakeProps> = () => {
+const ConfettiPiece: React.FC = () => {
   const style = useMemo(() => {
-    const size = Math.random() * 4 + 2; // tamaño entre 2px y 6px
+    const size = Math.random() * 8 + 5;
     const left = Math.random() * 100;
-    const fallDuration = Math.random() * 10 + 10;
-    const swayDuration = Math.random() * 4 + 4;
-    const delay = Math.random() * -20;
+    const fallDuration = Math.random() * 5 + 5;
+    const spinDuration = Math.random() * 2 + 1;
+    const delay = Math.random() * -10;
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
     
     return {
       width: `${size}px`,
-      height: `${size}px`,
+      height: `${size / 2}px`,
       left: `${left}%`,
-      animationDuration: `${fallDuration}s, ${swayDuration}s`,
+      backgroundColor: color,
+      animationDuration: `${fallDuration}s, ${spinDuration}s`,
       animationDelay: `${delay}s`,
     };
   }, []);
 
-  return <div className="snowflake" style={style} />;
+  return <div className="confetti" style={style} />;
 };
 
-const Snowfall: React.FC = () => {
-  const snowflakes = useMemo(() => 
-    Array.from({ length: NUM_SNOWFLAKES }).map((_, i) => (
-      <Snowflake key={i} id={i} />
+const Confetti: React.FC = () => {
+  const pieces = useMemo(() => 
+    Array.from({ length: NUM_CONFETTI }).map((_, i) => (
+      <ConfettiPiece key={i} />
     )), 
   []);
 
-  return <div className="absolute top-0 left-0 w-full h-full pointer-events-none">{snowflakes}</div>;
+  return <div className="absolute top-0 left-0 w-full h-full pointer-events-none">{pieces}</div>;
 };
 
-export default Snowfall;
+export default Confetti;
